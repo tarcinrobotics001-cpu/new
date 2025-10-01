@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Demo Users -->
+        <record id="user_portal_demo" model="res.users">
+            <field name="name">Portal User (Demo)</field>
+            <field name="login">portal_user</field>
+            <field name="password">portal123</field>
+            <field name="groups_id" eval="[Command.set([ref('base.group_portal')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        </record>
+
+        <record id="user_teacher_demo" model="res.users">
+            <field name="name">Teacher User (Demo)</field>
+            <field name="login">teacher_user</field>
+            <field name="password">teacher123</field>
+            <field name="groups_id" eval="[Command.set([ref('custom_teacher_portal.group_teacher')])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        </record>
+
+        <!-- Demo Faculty -->
+        <record id="faculty_maths_demo" model="school.faculty">
+            <field name="name">Dr. Alan Turing</field>
+            <field name="subject">Mathematics</field>
+        </record>
+
+        <record id="faculty_physics_demo" model="school.faculty">
+            <field name="name">Dr. Marie Curie</field>
+            <field name="subject">Physics</field>
+        </record>
+
+        <!-- Demo Students -->
+        <record id="student_ada_lovelace" model="school.student">
+            <field name="name">Ada Lovelace</field>
+            <field name="email">ada@example.com</field>
+            <field name="date_of_birth">1815-12-10</field>
+            <field name="faculty_id" ref="faculty_maths_demo"/>
+            <!-- Link this student to the demo portal user -->
+            <field name="user_id" ref="user_portal_demo"/>
+        </record>
+
+        <record id="student_isaac_newton" model="school.student">
+            <field name="name">Isaac Newton</field>
+            <field name="email">isaac@example.com</field>
+            <field name="date_of_birth">1643-01-04</field>
+            <field name="faculty_id" ref="faculty_physics_demo"/>
+        </record>
+
+    </data>
+</odoo>

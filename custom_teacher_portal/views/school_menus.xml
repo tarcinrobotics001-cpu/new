@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Top-level Menu -->
+        <menuitem
+            id="menu_school_root"
+            name="School Management"
+            sequence="10"/>
+
+        <!-- Sub-menu for Faculty -->
+        <menuitem
+            id="menu_school_faculty"
+            name="Faculty"
+            parent="menu_school_root"
+            action="action_school_faculty"
+            sequence="10"/>
+
+        <!-- Sub-menu for Students -->
+        <menuitem
+            id="menu_school_student"
+            name="Students"
+            parent="menu_school_root"
+            action="action_school_student"
+            sequence="20"/>
+
+    </data>
+</odoo>

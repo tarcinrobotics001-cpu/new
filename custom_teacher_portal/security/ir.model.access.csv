@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_users_teacher,res.users.teacher.access,base.model_res_users,custom_teacher_portal.group_teacher,1,1,0,0
+access_school_faculty_teacher,school.faculty.teacher.access,model_school_faculty,custom_teacher_portal.group_teacher,1,1,1,1
+access_school_student_teacher,school.student.teacher.access,model_school_student,custom_teacher_portal.group_teacher,1,1,1,1
+access_school_student_portal,school.student.portal.access,model_school_student,base.group_portal,1,0,0,0
